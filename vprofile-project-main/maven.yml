@@ -1,0 +1,74 @@
+name: Git Clone and Maven Build
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  maven-build:
+    name: Clone Repository and Maven Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./vprofile-project-main
+
+    steps:
+      # Step 1: Checkout source code
+      - name: Checkout Source Code
+        uses: actions/checkout@v5
+
+      # Step 2: Setup Java
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # Step 3: Check Java version
+      - name: Check Java Version
+        run: java -version
+
+      # Step 4: Check Maven version
+      - name: Check Maven Version
+        run: mvn -version
+
+      # Step 5: Check pom.xml
+      - name: Verify Maven Project
+        run: ls -l pom.xml
+
+      # Step 6: Maven Clean
+      - name: Maven Clean
+        run: mvn clean
+
+      # Step 7: Maven Compile
+      - name: Maven Compile
+        run: mvn compile
+
+      # Step 8: Maven Test
+      - name: Maven Test
+        run: mvn test
+
+      # Step 9: Maven Build
+      - name: Maven Build
+        run: mvn package
+
+      # Step 10: List Build Artifacts
+      - name: List Build Artifacts
+        run: ls -lh target/
+
+      # Step 11: Upload Build Artifact
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-build-artifact
+          path: vprofile-project-main/target/*.war
+          retention-days: 7
