@@ -1,0 +1,17 @@
+name: Git Clone and Maven Build
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  maven-build:
+    name: Clone Repository and Maven Build
+    runs-on: ubuntu-latest
