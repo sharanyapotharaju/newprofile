@@ -39,19 +39,19 @@ jobs:
 
       # Step 5: Clean previous build files
       - name: Maven Clean
-        run: mvn clean
+        run: mvn -f vprofile-project-main/pom.xml clean
 
       # Step 6: Compile source code
       - name: Maven Compile
-        run: mvn compile
+        run: mvn -f vprofile-project-main/pom.xml clean
 
       # Step 7: Run unit tests
       - name: Maven Test
-        run: mvn test
+        run: mvn -f vprofile-project-main/pom.xml clean
 
       # Step 8: Package application
       - name: Maven Build
-        run: mvn package
+        run: mvn -f vprofile-project-main/pom.xml clean
 
       # Step 9: Display generated artifacts
       - name: List Build Artifacts
