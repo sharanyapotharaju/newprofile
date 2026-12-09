@@ -5,7 +5,7 @@ env:
 jobs:
   test-env:
     env:
-      APP_ENV: "test"
+      APP_ENV: "sharanya"
     runs-on: ubuntu-latest
     steps:
       - name: connecting to env
