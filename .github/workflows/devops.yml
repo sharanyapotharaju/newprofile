@@ -8,6 +8,7 @@ jobs:
         APP_ENV: "test"
      runs-on: ubuntu-latest
      steps:
+       
        - name: connecting to env
          env:
             APP_ENV: "prod"
