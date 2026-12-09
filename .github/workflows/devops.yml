@@ -1,0 +1,12 @@
+name: test-env
+on: workflow_dispatch
+env:
+  APP_ENV: "dev"
+jobs:
+  test-env:
+    env:
+      APP_ENI: "sharanya"
+    runs-on: ubuntu-latest
+    steps:
+      - name: connecting to env
+        run: echo "app connecting to $APP_ENI"
