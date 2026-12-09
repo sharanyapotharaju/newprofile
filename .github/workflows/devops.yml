@@ -1,17 +1,19 @@
 name: test-inputs
-on:
- workflow_dispatch: 
-   inputs:
-     environment:
-       description: "select environment"
-       required: true
-       default: dev
+on: 
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select Environment"
+        required: true
+        default: dev
 jobs:
   test-input:
     runs-on: ubuntu-latest
     steps:
       - name: deploy the application
-        run: echo " deployning app into ${{ inputs.environment}}"
+        run: echo " deploying app into ${{ inputs.environment}}"
+
+  
          
        
            
