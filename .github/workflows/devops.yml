@@ -1,17 +1,19 @@
-name: test-env
-on: workflow_dispatch
-env:
-   APP_ENV: "dev"
-jobs:
-  test-env:
-     env:
-        APP_ENV: "test"
+name: test-inputs
+on:
+ workflow_dispatch: 
+   inputs:
+     environment:
+       description: "select environment"
+       required: true
+       default: dev
+ jobs:
+   test-input:
      runs-on: ubuntu-latest
      steps:
-       - name: connecting to env
-         env: 
-           APP_ENV: "prod"
-         run: echo "app Connecting to $APP_ENV"  
+       - name: deploy the application
+         run: echo "deployning app into ${{ inputs.environment}}"
+         
+       
            
        
        
