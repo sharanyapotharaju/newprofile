@@ -5,8 +5,8 @@ env:
 jobs:
   test-env:
     env:
-      APP_ENI: "sharanya"
+      APP_ENV: "sharanya"
     runs-on: ubuntu-latest
     steps:
       - name: connecting to env
-        run: echo "app connecting to $APP_ENI"
+        run: echo "app connecting to $APP_ENV"
