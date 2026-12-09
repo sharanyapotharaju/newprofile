@@ -6,8 +6,8 @@ on:
        description: "select environment"
        required: true
        default: dev
- jobs:
-   test-input:
+jobs:
+  test-input:
      runs-on: ubuntu-latest
      steps:
        - name: deploy the application
