@@ -8,10 +8,10 @@ on:
        default: dev
 jobs:
   test-input:
-     runs-on: ubuntu-latest
-     steps:
-       - name: deploy the application
-         run: echo " deployning app into ${{ inputs.environment}}"
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the application
+        run: echo " deployning app into ${{ inputs.environment}}"
          
        
            
